@@ -1,7 +1,8 @@
 
-* check arg : nargs, extension
-* read file .cub
+- [x] check arg : nargs, extension
 
+
+## read .cub file
 
 A .cub file contains:
 - path to north texture (string)
@@ -15,3 +16,7 @@ A .cub file contains:
 - map height
 - character initial position (x, y)
 - character initial orientation [N/S/E/W] (char)
+
+- [ ] load info + checks
+- [ ] info always comes before map
+- [ ] load map + checks
