@@ -1,8 +1,8 @@
 First requirements
 
-- [ ] include miniLibx
-- [ ] include libft
-- [ ] Red cross button and ESC key closes the window
+- [x] include miniLibx
+- [x] include libft
+- [x] Red cross button and ESC key closes the window
 - [ ] Red cross button and ESC key closes the window and quit the program cleanly
 - [ ] using 4 wall textures (N,S,E,W)
 - [ ] using two colors for floor and ceiling.
