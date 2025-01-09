@@ -17,6 +17,7 @@ A .cub file contains:
 - character initial position (x, y)
 - character initial orientation [N/S/E/W] (char)
 
+Tasks
 - [ ] load info + checks
 - [ ] info always comes before map
 - [ ] load map + checks
