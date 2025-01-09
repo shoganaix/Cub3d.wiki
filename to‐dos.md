@@ -10,4 +10,6 @@ First requirements
 - [ ] WASD keys let you move your POV through the maze
 
 Reading the file
-- [ ]  
+- [ ] format/extension `.cub`
+- [ ] read info lines
+- [ ] read map
