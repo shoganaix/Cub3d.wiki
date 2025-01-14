@@ -8,6 +8,7 @@ First requirements
 - [ ] using two colors for floor and ceiling.
 - [ ] arrows keys (left and right) let you look left and right in the maze
 - [ ] WASD keys let you move your POV through the maze
+- [ ] fix mlx module on GitHub
 
 Reading the file
 - [ ] format/extension `.cub`
