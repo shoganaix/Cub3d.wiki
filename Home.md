@@ -9,7 +9,7 @@
   - smooth visualization
   - display different wall textures
   - ← → keys to look left and right in the maze
-  - W-A-S-D keys to move your point of view
+  - W-A-S-D keys to move your point of view/ position in the maze. 
   - ESC key/red cross button: to close the window and quit the program cleanly
 - Input
   - one file as argument, with extension `.cub`, containing program data: info elements + map
