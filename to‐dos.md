@@ -13,3 +13,8 @@ Reading the file
 - [ ] format/extension `.cub`
 - [ ] read info lines
 - [ ] read map
+
+
+Crazy ideas
+- change character: changes height, Sprite and power
+- glass cubes as part of the map
