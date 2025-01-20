@@ -16,6 +16,10 @@ Reading the file
 - [ ] read map
 
 
+
 Crazy ideas
 - change character: changes height, Sprite and power
 - glass cubes as part of the map
+
+
+Colors in console: [here](https://github.com/mcombeau/Cpp_Modules/blob/main/cpp04/ex03/includes/Colors.h)
