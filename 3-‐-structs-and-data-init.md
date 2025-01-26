@@ -1,5 +1,6 @@
-```c++
+## aux
 
+```c++
 /* color */
 typedef struct	s_color
 {
@@ -17,6 +18,18 @@ typedef enum e_card
 	EA,
 	NUM_CARD
 } t_card;
+
+/* error */ // ??
+typedef enum e_errcode
+{
+	ERR_OK,
+	ERR_xxx,
+	...
+	NUM_ERR
+} t_errcode;
+```
+## cub - main structures
+```c++
 
 /* cub info */
 typedef struct	s_info
@@ -41,18 +54,13 @@ typedef struct	s_cub
 	t_info	info;
 	t_map	map;
 	... ?
-}   t_map;
+}   t_cub;
 
-/* error */ // ??
-typedef enum e_errcode
-{
-	ERR_OK,
-	ERR_xxx,
-	...
-	NUM_ERR
-} t_errcode;
 
-////////////////////////////////////////////
+```
+## mlx structures
+
+```c++
 
 /* MLX */
 
