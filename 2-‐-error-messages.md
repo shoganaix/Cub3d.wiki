@@ -121,3 +121,13 @@ int main() {
 ```
 ### Ours
 A mix
+
+```c++
+if (sth_wrong) {
+    perror("Error allocating memory"); // perror -> part of the message
+    cleanup(ctx); // free OR everything here
+    return -1; // error code
+}
+```
+
+Or everything in a function `error_exit(ctx, errcode, msg)`
