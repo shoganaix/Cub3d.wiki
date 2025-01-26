@@ -1,3 +1,5 @@
+allowed external functions: `perror`, `strerror`, `exit`
+
 ## args errors
 
 - number of arguments (1+1)
@@ -24,3 +26,98 @@ map part
 - memory failed
 - 
 
+# Error handling
+
+### Using an Enumeration for Error Codes
+```c++
+typedef enum {
+    ERR_OK = 0,
+    ERR_FILE_NOT_FOUND,
+    ERR_INVALID_INPUT,
+    ERR_OUT_OF_MEMORY,
+} ErrorCode;
+
+ErrorCode read_file(const char *filename) {
+    FILE *file = fopen(filename, "r");
+    if (!file) return ERR_FILE_NOT_FOUND;
+
+    // Read file...
+    fclose(file);
+    return ERR_OK;
+}
+
+int main() {
+    ErrorCode err = read_file("example.txt");
+    if (err != ERR_OK) {
+        printf("Error: %d\n", err);
+        return 1;
+    }
+    return 0;
+}
+```
+
+### Custom Error Type (e.g., struct)
+```c++
+typedef struct {
+    int code;
+    const char *message;
+} Error;
+
+Error open_file(const char *filename, FILE **file) {
+    *file = fopen(filename, "r");
+    if (!*file) return (Error){.code = 1, .message = "File not found"};
+    return (Error){.code = 0, .message = "Success"};
+}
+
+int main() {
+    FILE *file;
+    Error err = open_file("example.txt", &file);
+    if (err.code != 0) {
+        printf("Error: %s\n", err.message);
+        return err.code;
+    }
+
+    // Use the file...
+    fclose(file);
+    return 0;
+}
+
+```
+
+### Global Error State (via a Structure)
+
+```c++
+typedef struct {
+    FILE *file;
+    char *buffer;
+    int error_code;
+} AppContext;
+
+void cleanup(AppContext *ctx) {
+    if (ctx->file) fclose(ctx->file);
+    if (ctx->buffer) free(ctx->buffer);
+}
+
+void handle_error(AppContext *ctx, int error_code, const char *message) {
+    ctx->error_code = error_code;
+    printf("Error: %s\n", message);
+    cleanup(ctx);
+    exit(error_code);
+}
+
+int main() {
+    AppContext ctx = {0};
+
+    ctx.file = fopen("example.txt", "r");
+    if (!ctx.file) handle_error(&ctx, 1, "File not found");
+
+    ctx.buffer = malloc(100);
+    if (!ctx.buffer) handle_error(&ctx, 2, "Out of memory");
+
+    // Use resources...
+    cleanup(&ctx);
+    return 0;
+}
+```
+### Ours
+A mix
