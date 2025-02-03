@@ -1,5 +1,7 @@
 allowed external functions: `perror`, `strerror`, `exit`
 
+# Possible errors
+
 ## args errors
 
 - number of arguments (1+1)
