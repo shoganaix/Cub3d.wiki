@@ -42,7 +42,7 @@ typedef struct	s_info
 /* cub map */
 typedef struct	s_map
 {
-	char	*map;
+	char	**map;
 	int	height;
 	int	width;
 	... ?
