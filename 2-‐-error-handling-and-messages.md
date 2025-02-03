@@ -15,8 +15,7 @@ allowed external functions: `perror`, `strerror`, `exit`
 info part
 - missing information
 - repeated information
-- path with bad format
-- color with bad format
+- bad format (path with bad format, color with bad format)
 
 map part
 - unexpected char encountered
@@ -26,7 +25,7 @@ map part
 ## others
 
 - memory failed
-- 
+- testure file missing (not found)
 
 # Error handling
 
