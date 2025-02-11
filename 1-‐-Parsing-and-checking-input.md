@@ -19,5 +19,12 @@ A .cub file contains:
 
 Tasks
 - [x] load info + checks
-- [x] info always comes before map
-- [ ] load map + checks
+- [ ] info always comes before map - test
+- [x] load map
+- [ ] map checks
+  - [ ] valid chars
+  - [ ] only one char representing the player
+  - [ ] closed map. Surrounded by 1s.
+  - [ ] spaces in between not allowed
+  - [ ] newlines in between not allowed
+  - [ ] spaces outside walls are supported
