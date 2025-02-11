@@ -19,12 +19,14 @@ A .cub file contains:
 
 Tasks
 - [x] load info + checks
-- [ ] info always comes before map - test
+- [x] info always comes before map - test
 - [x] load map
 - [ ] map checks
-  - [ ] valid chars
-  - [ ] only one char representing the player
-  - [ ] closed map. Surrounded by 1s.
-  - [ ] spaces in between not allowed
-  - [ ] newlines in between not allowed
-  - [ ] spaces outside walls are supported
+  - [ ] valid chars 
+    - [ ] space, 0, 1, playerChar (only one)
+    - [ ] only one char representing the player
+    - [ ] " " with 1s ok, " " with 0 KO 
+  - [ ] closed map. Surrounded by 1s. - flow fill algo
+    - [ ] spaces in between not allowed (flow fill?)
+    - [ ] newlines in between not allowed (flow fill?)
+    - [ ] spaces outside walls are supported (flow fill?)
