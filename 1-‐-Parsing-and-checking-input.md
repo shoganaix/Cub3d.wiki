@@ -22,10 +22,10 @@ Tasks
 - [x] info always comes before map - test
 - [x] load map
 - [ ] map checks
-  - [ ] valid chars 
-    - [ ] space, 0, 1, playerChar (only one)
-    - [ ] only one char representing the player
-    - [ ] " " with 1s ok, " " with 0 KO 
+  - [x] valid chars 
+    - [x] space, 0, 1, playerChar (only one)
+    - [x] only one char representing the player
+    - [x] " " with 1s ok, " " with 0 KO 
   - [ ] closed map. Surrounded by 1s. - flood fill algo
     - [ ] spaces in between not allowed (flood fill?)
     - [ ] newlines in between not allowed (flood fill?)
