@@ -26,7 +26,7 @@ Tasks
     - [ ] space, 0, 1, playerChar (only one)
     - [ ] only one char representing the player
     - [ ] " " with 1s ok, " " with 0 KO 
-  - [ ] closed map. Surrounded by 1s. - flow fill algo
-    - [ ] spaces in between not allowed (flow fill?)
-    - [ ] newlines in between not allowed (flow fill?)
-    - [ ] spaces outside walls are supported (flow fill?)
+  - [ ] closed map. Surrounded by 1s. - flood fill algo
+    - [ ] spaces in between not allowed (flood fill?)
+    - [ ] newlines in between not allowed (flood fill?)
+    - [ ] spaces outside walls are supported (flood fill?)
