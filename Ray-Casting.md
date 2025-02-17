@@ -19,8 +19,8 @@ Projection attributes
   - POV: position (x, y) + orientation ( ALPHA deg)
 - Projection plane's dimension - the window's size: W * H = n_rays * H
 - Relationship between player and projection plane
- - angle between subsequent rays: deg_col = n_rays / FOV
- - distance between the player and the projection plane. dist_to_plane = (n_rays/2) / tan(FOV /2)
+  - angle between subsequent rays: deg_col = n_rays / FOV
+  - distance between the player and the projection plane. dist_to_plane = (n_rays/2) / tan(FOV /2)
 
 ![image](https://github.com/user-attachments/assets/f5462a94-7881-46ce-b08a-50948962ccd5)
 
