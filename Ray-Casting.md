@@ -28,33 +28,55 @@ Projection attributes
 Steps
 
 1. Based on the viewing angle, subtract 30 degrees (half of the FOV).
+For each column :
 2. Starting from column 0:
   A. Cast a ray.
   B. Trace the ray until it hits a wall. (FINDING WALLS)
 3. Record the distance to the wall (the distance is equal to the length of the ray).  (FINDING DISTANCE TO WALLS + DRAWING WALLS + TEXTURE MAPPED WALLS)
-4. Add the angle increment so that the ray moves to the right (we know from Figure 10 that the value of the angle increment is 60/320 degrees).
+4. Add the angle increment so that the ray moves to the right (we know from Figure 10 that the value of the angle increment is 60/320 degrees)
+
 5. Repeat step 2 and 3 for each subsequent column until all 320 rays are cast.
 
 
-### FINDING WALLS
+```py
+#1. Based on the viewing angle, subtract 30 degrees (half of the FOV).
+orientation = 90 # N=90, W=180, ..
+angle = orientation - FOV/2
+For each column/ray : # for ray in range(H)
 
+  # process vertically and horizontally separated, get the closest one
+  ray_collides_wall = ray_collides_wall(...) 
+  x, y = ray_collides_wall
+  # FINDING DISTANCE TO WALLS
+  ray_len = dist_player_to_point(x,y) 
+  # DRAWING WALLS
+  projected_slice_height = get_proj_height()
+  get_wall_slice_points = ...
+  # TEXTURE MAPPED WALLS
+  image_slice =  # receives image and proportion
+  # draw slice on buffer: ceiling, image_slice, floor
+  img ....
+  angle increment++
+```
+### FINDING WALLS
+```
 dist_h, int_h = horizontal_intersection(...)
 dist_v, int_v = vertical_intersection(...)
 wall_inters = min(int_h, int_v, key=dist) # choose the closest one
-
+```
 ### FINDING DISTANCE TO WALLS
 calculate distance and refine
 
 why?? “fishbowl effect”
 Fishbowl effect happens because ray-casting implementation mixes polar coordinate and Cartesian coordinate together. Therefore, using the above formula on wall slices that are not directly in front of the viewer will gives a longer distance. This is not what we want because it will cause a viewing distortion such as illustrated below.
 
-Refinenment:
+Refinement:
 ...
 ### DRAWING WALLS
 we draw each wall slice at a time:
 
 we know d = the distance of the player to the wall slice (ray length) we can calculate the projected slice height.
-
+```
 proj_slice_H = C / d * 277
 
 dist_to_plane = 277
@@ -64,7 +86,7 @@ Slice
 [ window height                      ]
          [ wall/2 + wall/2 ]
                 centre
-
+```
 
 ### TEXTURE MAPPED WALLS
 
