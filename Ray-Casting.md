@@ -1,0 +1,74 @@
+ rays are cast and traced in groups based on some geometric constraints.
+
+For instance: on a 320×200 display resolution, a ray-caster traces only 320 rays (the number 320 comes from the fact that the display has 320 horizontal pixel resolution, hence 320 vertical column).
+
+Faster but inexact.
+small storage. render on the fly
+
+## Vs. RAY-TRACING
+- RAY-TRACING: each ray is tracedseparately, so that every point (usually a pixel) on the display is traced by one ray. For instance: on a 320×200 display resolution, a ray-tracer needs to trace 320×200 (64,000) rays. (That is roughly 200 times slower than ray-casting.). Slower, but exact.
+
+# Creating a world
+Variables
+- cube size CxCxC (The larger the size of the cube, the blockier the world will look like, but smaller cube will make the rendering slower)
+
+Projection attributes
+- player
+  - height - C/2?
+  - FOV - field of view (60 deg)
+  - POV: position (x, y) + orientation ( ALPHA deg)
+- Projection plane's dimension - the window's size: W * H = n_rays * H
+- Relationship between player and projection plane
+ - angle between subsequent rays: deg_col = n_rays / FOV
+ - distance between the player and the projection plane. dist_to_plane = (n_rays/2) / tan(FOV /2)
+
+![image](https://github.com/user-attachments/assets/f5462a94-7881-46ce-b08a-50948962ccd5)
+
+## INDEX
+Steps
+
+1. Based on the viewing angle, subtract 30 degrees (half of the FOV).
+2. Starting from column 0:
+  A. Cast a ray.
+  B. Trace the ray until it hits a wall. (FINDING WALLS)
+3. Record the distance to the wall (the distance is equal to the length of the ray).  (FINDING DISTANCE TO WALLS + DRAWING WALLS + TEXTURE MAPPED WALLS)
+4. Add the angle increment so that the ray moves to the right (we know from Figure 10 that the value of the angle increment is 60/320 degrees).
+5. Repeat step 2 and 3 for each subsequent column until all 320 rays are cast.
+
+
+### FINDING WALLS
+
+dist_h, int_h = horizontal_intersection(...)
+dist_v, int_v = vertical_intersection(...)
+wall_inters = min(int_h, int_v, key=dist) # choose the closest one
+
+### FINDING DISTANCE TO WALLS
+calculate distance and refine
+
+why?? “fishbowl effect”
+Fishbowl effect happens because ray-casting implementation mixes polar coordinate and Cartesian coordinate together. Therefore, using the above formula on wall slices that are not directly in front of the viewer will gives a longer distance. This is not what we want because it will cause a viewing distortion such as illustrated below.
+
+Refinenment:
+...
+### DRAWING WALLS
+we draw each wall slice at a time:
+
+we know d = the distance of the player to the wall slice (ray length) we can calculate the projected slice height.
+
+proj_slice_H = C / d * 277
+
+dist_to_plane = 277
+
+Slice
+[--------[||||||||+||||||||]---------]
+[ window height                      ]
+         [ wall/2 + wall/2 ]
+                centre
+
+
+### TEXTURE MAPPED WALLS
+
+
+## MOTION
+
+### HORIZONTAL MOTION
