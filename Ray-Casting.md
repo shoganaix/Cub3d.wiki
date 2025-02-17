@@ -91,6 +91,6 @@ Slice
 ### TEXTURE MAPPED WALLS
 
 
-## MOTION
+# Motion
 
 ### HORIZONTAL MOTION
