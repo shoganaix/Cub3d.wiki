@@ -41,24 +41,27 @@ For each column :
 ```py
 #1. Based on the viewing angle, subtract 30 degrees (half of the FOV).
 orientation = 90 # N=90, W=180, ..
-angle = orientation - FOV/2
-For each column/ray : # for ray in range(H)
+ray_angle = orientation - FOV/2
+For each ray_angle : # nrays = ncols = W
 
-  # process vertically and horizontally separated, get the closest one
-  ray_collides_wall = ray_collides_wall(...) 
-  x, y = ray_collides_wall
-  # FINDING DISTANCE TO WALLS
-  ray_len = dist_player_to_point(x,y) 
-  # DRAWING WALLS
+  # # DRAW WALL SLICE : sky | texture | floor -------
+  # 1. FIND WALL COLLISION POINT
+  wall_collision_point = ray_collides_wall(...)
+  # 2. FIND DISTANCE TO WALL
+  ray_len = dist_player_to_point(wall_collision_point) 
+  # 3. FIND PROJ WALL HEIGHT
   projected_slice_height = get_proj_height()
+  # 4. FIND DIVIDING POINTS
   get_wall_slice_points = ...
-  # TEXTURE MAPPED WALLS
+  # 5. MAP PROJECTION TO WALL TEXTURE
   image_slice =  # receives image and proportion
-  # draw slice on buffer: ceiling, image_slice, floor
+  # 6. DRAW SLICE ON IMAGE. draw slice on buffer: ceiling, image_slice, floor
   img ....
-  angle increment++
+  angle ++
 ```
 ### FINDING WALLS
+
+process vertically and horizontally separated, get the closest one
 ```
 dist_h, int_h = horizontal_intersection(...)
 dist_v, int_v = vertical_intersection(...)
