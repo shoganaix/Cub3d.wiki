@@ -36,6 +36,7 @@ Projection attributes
 Suppose FOV = 60
 
 A. Based on the viewing angle, subtract 30 degrees (half of the FOV).
+
 B. For each column (there's a ray for each column):
   1. From the player, trace the ray until it hits a wall. - FIND WALL COLLISION POINT
   2. Record the distance to the wall (the distance is equal to the length of the ray). - FIND DISTANCE TO WALL
@@ -76,7 +77,7 @@ For each ray_angle : # nrays = ncols = W
   img ....
   angle ++
 ```
-### FINDING WALLS
+### 1. FINDING WALLS
 
 process vertically and horizontally separated, get the closest one
 ```
@@ -84,7 +85,7 @@ dist_h, int_h = horizontal_intersection(...)
 dist_v, int_v = vertical_intersection(...)
 wall_inters = min(int_h, int_v, key=dist) # choose the closest one
 ```
-### FINDING DISTANCE TO WALLS
+### 2. FINDING DISTANCE TO WALLS
 calculate distance and refine
 
 why?? “fishbowl effect”
