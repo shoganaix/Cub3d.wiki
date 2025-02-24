@@ -1,3 +1,4 @@
+# Ray Casting
 Rays are cast and traced in groups based on some geometric constraints.
 
 For instance: on a 320×200 display resolution, a ray-caster traces only 320 rays (the number 320 comes from the fact that the display has 320 horizontal pixel resolution, hence 320 vertical column).
