@@ -43,7 +43,7 @@ B. For each column (there's a ray for each column):
   4. Find p1 y p2 that define the wall slice in the projection slice.
   5. MAP PROJECTION TO WALL TEXTURE // TODO
   image_slice =  # receives image and proportion
-  # 6. DRAW SLICE ON IMAGE. draw slice on buffer: ceiling, image_slice, floor
+  6. DRAW SLICE ON IMAGE. draw slice on buffer: ceiling, image_slice, floor
   img ....
 
 2. Starting from column 0:
