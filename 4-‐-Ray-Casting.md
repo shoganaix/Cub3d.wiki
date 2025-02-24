@@ -22,21 +22,30 @@ Variables
 
 Projection attributes
 - player
-  - height - C/2?
+  - height - C/2
   - FOV - field of view (60 deg)
   - POV: position (x, y) + orientation ( ALPHA deg)
 - Projection plane's dimension - the window's size: W * H = n_rays * H
 - Relationship between player and projection plane
-  - angle between subsequent rays: deg_col = n_rays / FOV
+  - angle between subsequent rays: ray_angle = FOV / n_rays
   - distance between the player and the projection plane. dist_to_plane = (n_rays/2) / tan(FOV /2)
 
 ![image](https://github.com/user-attachments/assets/f5462a94-7881-46ce-b08a-50948962ccd5)
 
-## INDEX
-Steps
+## STEPS
+Suppose FOV = 60
 
-1. Based on the viewing angle, subtract 30 degrees (half of the FOV).
-For each column :
+A. Based on the viewing angle, subtract 30 degrees (half of the FOV).
+B. For each column (there's a ray for each column):
+  1. From the player, trace the ray until it hits a wall. - FIND WALL COLLISION POINT
+  2. Record the distance to the wall (the distance is equal to the length of the ray). - FIND DISTANCE TO WALL
+  3. find projection wall height using the distance to the wall, distance to the projection plane and wall height.
+  4. Find p1 y p2 that define the wall slice in the projection slice.
+  5. MAP PROJECTION TO WALL TEXTURE // TODO
+  image_slice =  # receives image and proportion
+  # 6. DRAW SLICE ON IMAGE. draw slice on buffer: ceiling, image_slice, floor
+  img ....
+
 2. Starting from column 0:
   A. Cast a ray.
   B. Trace the ray until it hits a wall. (FINDING WALLS)
