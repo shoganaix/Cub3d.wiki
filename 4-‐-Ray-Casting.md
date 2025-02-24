@@ -1,16 +1,23 @@
- rays are cast and traced in groups based on some geometric constraints.
+Rays are cast and traced in groups based on some geometric constraints.
 
 For instance: on a 320×200 display resolution, a ray-caster traces only 320 rays (the number 320 comes from the fact that the display has 320 horizontal pixel resolution, hence 320 vertical column).
 
-Faster but inexact.
-small storage. render on the fly
+- Faster but inexact.
+- Small storage. 
+- Render on the fly.
 
-## Vs. RAY-TRACING
-- RAY-TRACING: each ray is tracedseparately, so that every point (usually a pixel) on the display is traced by one ray. For instance: on a 320×200 display resolution, a ray-tracer needs to trace 320×200 (64,000) rays. (That is roughly 200 times slower than ray-casting.). Slower, but exact.
+### Vs. RAY-TRACING
+RAY-TRACING: each ray is traced separately, so that every point (usually a pixel) on the display is traced by one ray. 
+
+For instance: on a 320×200 display resolution, a ray-tracer needs to trace 320×200 (64,000) rays. (That is roughly 200 times slower than ray-casting.). 
+
+- Slower, but exact.
+- Usually some renders are cached
 
 # Creating our world
 Variables
 - cube size CxCxC (The larger the size of the cube, the blockier the world will look like, but smaller cube will make the rendering slower)
+- map as a grid
 
 Projection attributes
 - player
