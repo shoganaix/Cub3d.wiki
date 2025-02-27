@@ -43,9 +43,9 @@ map and are up to you to handle. You must be able to parse any kind of map, as l
 
 ### 🌾 Initial steps
 - [x] mini program using minilibX running on Linux
-- [ ] review past projects: Fdf and So_Long (maybe make them run on linux?)
+- [X] review past projects: Fdf and So_Long (maybe make them run on linux?)
 - [x] start project code source
-- [ ] study raycasting (dda algo?)
+- [ ] study raycasting
 - [ ] organise next steps - divide the project in tasks and minitasks
 
 ### 🍁 Project tasks
