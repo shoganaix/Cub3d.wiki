@@ -35,6 +35,6 @@ EXTRAS: (Crazy ideas)
 - Add player hands ??
 - Change character: changes height, Sprite and power
 - Glass cubes as part of the map
-
+- Shadow raycast ????
 
 Colors in console: [here](https://github.com/mcombeau/Cpp_Modules/blob/main/cpp04/ex03/includes/Colors.h)
