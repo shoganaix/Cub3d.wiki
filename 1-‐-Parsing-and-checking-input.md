@@ -21,12 +21,12 @@ Tasks
 - [x] load info + checks
 - [x] info always comes before map - test
 - [x] load map
-- [ ] map checks
+- [X] map checks
   - [x] valid chars 
     - [x] space, 0, 1, playerChar (only one)
     - [x] only one char representing the player
     - [x] " " with 1s ok, " " with 0 KO 
-  - [ ] closed map. Surrounded by 1s. - flood fill algo
-    - [ ] spaces in between not allowed (flood fill?)
-    - [ ] newlines in between not allowed (flood fill?)
-    - [ ] spaces outside walls are supported (flood fill?)
+  - [X] closed map. Surrounded by 1s. - flood fill algo
+    - [X] spaces in between not allowed (flood fill?)
+    - [X] newlines in between not allowed (flood fill?)
+    - [X] spaces outside walls are supported (flood fill?)
