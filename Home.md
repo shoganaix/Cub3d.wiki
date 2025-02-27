@@ -45,7 +45,7 @@ map and are up to you to handle. You must be able to parse any kind of map, as l
 - [x] mini program using minilibX running on Linux
 - [X] review past projects: Fdf and So_Long (maybe make them run on linux?)
 - [x] start project code source
-- [ ] study raycasting
+- [x] study raycasting
 - [ ] organise next steps - divide the project in tasks and minitasks
 
 ### 🍁 Project tasks
