@@ -95,8 +95,15 @@ calculate real distance and refine
 Fishbowl effect happens because ray-casting implementation mixes polar coordinate and Cartesian coordinate together. Therefore, using the above formula on wall slices that are not directly in front of the viewer will gives a longer distance. This is not what we want because it will cause a viewing distortion such as illustrated below.
 
 #### How do we do refine:
+The resulting distance obtained must be multiplied by cos(BETA)
 
-....
+![figure17](https://github.com/user-attachments/assets/365b1672-6c1f-4678-95e4-01c7089d2e0f)
+
+
+`where BETA is the angle of the ray that is being cast relative to the viewing angle`
+
+ALPHA is 90 degrees because the player is facing N. 
+Because we have 60 degrees FOV, BETA is **30 degrees for the leftmost ray** and it is **-30 degrees for the rightmost ray**
 
 ### 3. DRAWING WALLS
 We draw each wall slice at a time. We use function draw_slice that receives an offset, the direction and the upper and bottom points(double pointer)
@@ -105,7 +112,7 @@ We draw each wall slice at a time. We use function draw_slice that receives an o
 
 we **know** 
 
-d = the distance of the player to the wall slice (ray length) so we can calculate the projected slice height.
+`d = the distance of the player to the wall slice (ray length) so we can calculate the projected slice height.`
 ```
 proj_slice_H = C / d * 277
 
@@ -120,4 +127,18 @@ Slice
 
 ### 4. TEXTURE MAPPED WALLS
 
-...
+#### What is **texture mapping**?
+
+**Texture mapping** refers to painting a bitmap/texture onto a surface.
+
+For our cub3d world, we CAN use bitmaps that have the size of C by C pixels. It is possible to use different size bitmaps, but using the same size simplifies the process. To draw this on screen, is just a matter of scaling a slice (or column) of bitmap
+
+The **offset** is the position of the ray relative to the grid. 
+This offset can be found and used to determine which column of the bitmap is to be drawn as the wall slice.
+
+```
+if the slice is on a vertical collision 
+ OFFSET = y % C
+on horizontal collisions
+ OFFSET = x % 64
+```
