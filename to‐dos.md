@@ -32,6 +32,12 @@ SOLVED:
 
 TO DO:
 - [ ] Fix textures looking 'glitchy'
+- [ ] Leaks ???
+
+BONUS:
+-[ ] Animated sprite
+-[ ] Rotate the point of view with the mouse
+
 
 EXTRAS: (Crazy ideas)
 - Add player hands ??
