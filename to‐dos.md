@@ -57,7 +57,6 @@ BONUS:
 
 
 EXTRAS: (Crazy ideas)
-- Add player hands ??
 - Change character: changes height, Sprite and power
 - Glass cubes as part of the map
 - Shadow raycast ????
