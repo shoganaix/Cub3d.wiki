@@ -52,8 +52,8 @@ TO DO:
 ```
 
 BONUS:
--[ ] Animated sprite
--[ ] Rotate the point of view with the mouse
+- [ ] Animated sprite 
+- [ ] Rotate the point of view with the mouse
 
 
 EXTRAS: (Crazy ideas)
