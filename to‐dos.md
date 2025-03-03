@@ -34,6 +34,23 @@ TO DO:
 - [ ] Fix textures looking 'glitchy'
 - [ ] Leaks ???
 
+```
+ Invalid read of size 1
+==838880==    at 0x403047: check_map_row (in /home/msoriano/Desktop/Cub3d/cub3D)
+==838880==    by 0x402FA9: check_map_invalid_chars (in /home/msoriano/Desktop/Cub3d/cub3D)
+==838880==    by 0x403704: read_cubfile (in /home/msoriano/Desktop/Cub3d/cub3D)
+==838880==    by 0x4025BC: read_cubfile_wrapper (in /home/msoriano/Desktop/Cub3d/cub3D)
+==838880==    by 0x402628: main (in /home/msoriano/Desktop/Cub3d/cub3D)
+==838880==  Address 0x4d598de is 0 bytes after a block of size 30 alloc'd
+==838880==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==838880==    by 0x406AE3: ft_calloc (in /home/msoriano/Desktop/Cub3d/cub3D)
+==838880==    by 0x406A56: ft_strdup (in /home/msoriano/Desktop/Cub3d/cub3D)
+==838880==    by 0x403894: save_mapline (in /home/msoriano/Desktop/Cub3d/cub3D)
+==838880==    by 0x4036D9: read_cubfile (in /home/msoriano/Desktop/Cub3d/cub3D)
+==838880==    by 0x4025BC: read_cubfile_wrapper (in /home/msoriano/Desktop/Cub3d/cub3D)
+==838880==    by 0x402628: main (in /home/msoriano/Desktop/Cub3d/cub3D)
+```
+
 BONUS:
 -[ ] Animated sprite
 -[ ] Rotate the point of view with the mouse
