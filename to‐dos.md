@@ -31,8 +31,9 @@ SOLVED:
 - [X] Fix 'floating' bug when player encounters wall coners
 
 TO DO:
-- [ ] Fix textures looking 'glitchy'
+- [x] Fix textures looking 'glitchy' - patch (cubsize bigger)
 - [ ] Leaks ???
+- [ ] segfault - te acercas a una pared y empiezas a girar
 
 ```
  Invalid read of size 1
