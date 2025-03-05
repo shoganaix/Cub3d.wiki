@@ -26,13 +26,14 @@ Game
 - [x] Drawing walls works
 - [x] Angle and projection works
 
+### current
 SOLVED:
 - [X] Player needs to move according to their orientation (now W goes always NORTH)
 - [X] Fix 'floating' bug when player encounters wall coners
 
 TO DO:
 - [x] Fix textures looking 'glitchy' - patch (cubsize bigger)
-- [ ] Leaks ???
+- [x] Leaks ???
 - [ ] segfault - te acercas a una pared y empiezas a girar
 
 ```
