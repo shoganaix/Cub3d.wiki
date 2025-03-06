@@ -34,7 +34,6 @@ SOLVED:
 TO DO:
 - [x] Fix textures looking 'glitchy' - patch (cubsize bigger)
 - [x] Leaks ???
-- [ ] segfault - te acercas a una pared y empiezas a girar
 
 ```
  Invalid read of size 1
@@ -51,6 +50,59 @@ TO DO:
 ==838880==    by 0x4036D9: read_cubfile (in /home/msoriano/Desktop/Cub3d/cub3D)
 ==838880==    by 0x4025BC: read_cubfile_wrapper (in /home/msoriano/Desktop/Cub3d/cub3D)
 ==838880==    by 0x402628: main (in /home/msoriano/Desktop/Cub3d/cub3D)
+```
+
+- [ ] segfault - te acercas a una pared y empiezas a girar
+
+```c1r11s2% valgrind ./cub3D maps/Woods.cub
+==1771044== Memcheck, a memory error detector
+==1771044== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==1771044== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==1771044== Command: ./cub3D maps/Woods.cub
+==1771044== 
+==1771044== Invalid read of size 1
+==1771044==    at 0x402DCE: assign_color (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x402ED5: read_pixel_from_image (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x404D69: draw_proj_slice (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x404EE5: draw_game_on_img (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x404F73: draw_game (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x4029E8: key_press_hndlr (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x409715: mlx_loop (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x402694: main (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==  Address 0x5b18c24 is not stack'd, malloc'd or (recently) free'd
+==1771044== 
+==1771044== 
+==1771044== Process terminating with default action of signal 11 (SIGSEGV)
+==1771044==  Access not within mapped region at address 0x5B18C24
+==1771044==    at 0x402DCE: assign_color (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x402ED5: read_pixel_from_image (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x404D69: draw_proj_slice (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x404EE5: draw_game_on_img (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x404F73: draw_game (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x4029E8: key_press_hndlr (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x409715: mlx_loop (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==    by 0x402694: main (in /home/msoriano/Desktop/Cub3d/cub3D)
+==1771044==  If you believe this happened as a result of a stack
+==1771044==  overflow in your program's main thread (unlikely but
+==1771044==  possible), you can try to increase the size of the
+==1771044==  main thread stack using the --main-stacksize= flag.
+==1771044==  The main thread stack size used in this run was 8388608.
+==1771044== 
+==1771044== HEAP SUMMARY:
+==1771044==     in use at exit: 113,080 bytes in 167 blocks
+==1771044==   total heap usage: 2,242 allocs, 2,075 frees, 1,229,994 bytes allocated
+==1771044== 
+==1771044== LEAK SUMMARY:
+==1771044==    definitely lost: 0 bytes in 0 blocks
+==1771044==    indirectly lost: 0 bytes in 0 blocks
+==1771044==      possibly lost: 0 bytes in 0 blocks
+==1771044==    still reachable: 113,080 bytes in 167 blocks
+==1771044==         suppressed: 0 bytes in 0 blocks
+==1771044== Rerun with --leak-check=full to see details of leaked memory
+==1771044== 
+==1771044== For lists of detected and suppressed errors, rerun with: -s
+==1771044== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 1 from 1)
+zsh: segmentation fault (core dumped)  valgrind ./cub3D maps/Woods.cub
 ```
 
 BONUS:
