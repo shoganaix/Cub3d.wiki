@@ -55,6 +55,7 @@ TO DO:
 - [ ] segfault - te acercas a una pared y empiezas a girar
 - [ ] segfault - whenever xpm textures on maps have different size
 - [ ] segfault - whenever xpm textures ARE NOT 128x128
+- [ ] segfault - whenever xpm textures have more than 1 chars per pixel
 
 
 ```c1r11s2% valgrind ./cub3D maps/Woods.cub
