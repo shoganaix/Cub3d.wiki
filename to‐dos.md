@@ -34,7 +34,6 @@ SOLVED:
 TO DO:
 - [x] Fix textures looking 'glitchy' - patch (cubsize bigger)
 - [x] Leaks ???
-- [x] segfault - whenever xpm textures on maps have different sizes
 
 ```
  Invalid read of size 1
@@ -52,6 +51,8 @@ TO DO:
 ==838880==    by 0x4025BC: read_cubfile_wrapper (in /home/msoriano/Desktop/Cub3d/cub3D)
 ==838880==    by 0x402628: main (in /home/msoriano/Desktop/Cub3d/cub3D)
 ```
+- [x] segfault - whenever xpm textures on maps have different sizes
+
 
 - [ ] segfault - te acercas a una pared y empiezas a girar 
 (este hay que seguir comprobandolo pero ya no pasa)
