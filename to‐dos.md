@@ -52,9 +52,10 @@ TO DO:
 ==838880==    by 0x402628: main (in /home/msoriano/Desktop/Cub3d/cub3D)
 ```
 
-- [ ] segfault - te acercas a una pared y empiezas a girar
-- [ ] segfault - whenever xpm textures on maps have different size
-- [ ] segfault - whenever xpm textures ARE NOT 128x128
+- [ ] segfault - te acercas a una pared y empiezas a girar 
+(este hay que seguir comprobandolo pero ya no pasa)
+- [ ] segfault - whenever xpm textures on maps have different sizes
+- [ ] segfault - whenever xpm textures ARE NOT 128x128 (smallers sizes also work without crashes)
 - [ ] segfault - whenever xpm textures have more than 1 chars per pixel
 
 
