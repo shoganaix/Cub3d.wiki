@@ -56,10 +56,11 @@ TO DO:
 
 - [x] segfault - te acercas a una pared y empiezas a girar 
 (este hay que seguir comprobandolo pero ya no pasa) !!
-- [ ] segfault - whenever xpm textures ARE NOT 128x128 (smallers sizes also work without crashes)
-- [ ] segfault - whenever xpm textures have more than 1 chars per pixel
+- [x] segfault - whenever xpm textures ARE NOT 128x128 (smallers sizes also work without crashes)
+- [x] segfault - whenever xpm textures have more than 1 chars per pixel
 
 
+out of range error:
 ```c1r11s2% valgrind ./cub3D maps/Woods.cub
 ==1771044== Memcheck, a memory error detector
 ==1771044== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
